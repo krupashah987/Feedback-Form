@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback Form</title>
+
+    <style>
+        form {
+            width: 350px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 4px solid rgb(121, 191, 231);
+            border-radius: 10px;
+            font-family: Arial;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 80%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        .rating {
+            width: auto;
+        }
+        button {
+            background: black;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1 style="text-align:center;color:rgb(7, 136, 196)">Feedback Form</h1>
+
+    <form id="feedbackForm">
+
+        <!-- Name Field -->
+        <label>Name:</label>
+        <input type="text" id="name">
+
+        <!-- Email Field -->
+        <label>Email:</label>
+        <input type="email" id="email">
+
+        <!-- Rating -->
+        <label>Rating (1–5):</label><br>
+        <input type="radio" name="rating" value="1" class="rating"> 1
+        <input type="radio" name="rating" value="2" class="rating"> 2
+        <input type="radio" name="rating" value="3" class="rating"> 3
+        <input type="radio" name="rating" value="4" class="rating"> 4
+        <input type="radio" name="rating" value="5" class="rating"> 5
+        <br><br>
+
+        <!-- Feedback -->
+        <label>Your Feedback:</label>
+        <textarea id="feedback" rows="4"></textarea>
+
+        <!-- Submit Button -->
+        <button type="button" onclick="validateForm()">Submit</button>
+
+    </form>
+
+
+    <!-- JavaScript Validation -->
+    <script>
+        function validateForm() {
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let feedback = document.getElementById("feedback").value.trim();
+            let rating = document.querySelector('input[name="rating"]:checked');
+
+            if (name === "") {
+                alert("Please enter your name.");
+                return;
+            }
+
+            if (email === "") {
+                alert("Please enter your email.");
+                return;
+            }
+
+            if (!rating) {
+                alert("Please select a rating.");
+                return;
+            }
+
+            if (feedback === "") {
+                alert("Please write your feedback.");
+                return;
+            }
+
+            alert("Thank you! Your feedback has been submitted.");
+        }
+    </script>
+
+</body>
+</html>
